@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulation Crédit - Banque Maroc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #1B3A5C;
+            text-align: center;
+        }
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #E87722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1B3A5C;
+        }
+        .resultat {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏦 Simulation Crédit Bancaire</h1>
+
+    <form action="/predict" method="POST">
+        <label>Nom du client :</label>
+        <input type="text" name="nom" placeholder="Ex: Mohammed Alami" required>
+
+        <label>Revenu mensuel (DH) :</label>
+        <input type="number" name="revenu" placeholder="Ex: 8000" required>
+
+        <label>Montant du crédit souhaité (DH) :</label>
+        <input type="number" name="montant" placeholder="Ex: 25000" required>
+
+        <button type="submit">Simuler</button>
+    </form>
+
+    {% if resultat %}
+    <div class="resultat" style="color: {{ couleur }}">
+        {{ nom }} → {{ resultat }}
+    </div>
+    {% endif %}
+
+</body>
+</html>
